@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0b0a" />
+    <title>剑鸣 · BLADESONG</title>
+    <meta name="description" content="一款融合节奏与锻剑的 3D 网页游戏：鼓风、锤击、蓄力重锤、翻刃、淬火、研磨、铭刻，一曲成剑。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23c8322b'/><text x='32' y='46' font-size='38' text-anchor='middle' fill='white' font-family='serif'>鸣</text></svg>" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="loading" class="loading">
+      <div class="loading-mark">鸣</div>
+      <div class="loading-text">生火中…</div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-tl">
+        <div class="incense">
+          <div class="incense-track">
+            <div class="incense-stick" id="stick"><div class="incense-ember"><div class="incense-smoke"><i></i><i></i><i></i></div></div></div>
+          </div>
+        </div>
+        <div class="sec-label" id="secLabel"></div>
+        <div class="combo" id="combo">
+          <svg class="flame" viewBox="0 0 24 32"><path d="M12 1C14 8 21 11 21 20a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 2 4 3 5 0-5 1-9 2-13z" /></svg>
+          <span id="comboNum">0</span><small>连击</small>
+        </div>
+      </div>
+      <div class="hud-tr">
+        <div class="score-label">SCORE</div>
+        <div class="score" id="score">0</div>
+        <div class="acc" id="acc">100.00%</div>
+      </div>
+      <div class="phase" id="phase"><div class="phase-main"></div><div class="phase-sub"></div></div>
+      <div class="hint" id="hint"></div>
+      <div id="judges"></div>
+      <button class="pause-btn" id="pauseBtn" aria-label="暂停">❚❚</button>
+    </div>
+
+    <!-- MENU -->
+    <div id="menu" class="screen menu hidden">
+      <div class="menu-left">
+        <div class="brand">
+          <div class="brand-seal">BLADE<br />SONG</div>
+          <h1 class="brand-title">剑鸣</h1>
+          <div class="brand-tag">一曲成剑 · 以律锻魂</div>
+        </div>
+        <div class="diff" id="diff">
+          <button data-d="0"><b>学徒</b><span>Apprentice</span></button>
+          <button data-d="1" class="on"><b>匠人</b><span>Artisan</span></button>
+          <button data-d="2"><b>宗师</b><span>Master</span></button>
+        </div>
+        <div class="best" id="best"></div>
+        <button class="start" id="startBtn"><span>开 炉</span><small>BEGIN FORGING</small></button>
+        <div class="menu-links">
+          <button id="howBtn">技法图谱</button>
+          <i></i>
+          <button id="setBtn">设置</button>
+        </div>
+      </div>
+      <div class="menu-foot">建议佩戴耳机 · 键盘 / 鼠标 / 触屏 均可游玩</div>
+
+      <div class="panel hidden" id="howPanel">
+        <button class="panel-x" data-close>×</button>
+        <h2>技法图谱 <small>SIX FORMS</small></h2>
+        <p class="panel-intro">没有音轨，没有下落的音符。所有节奏提示都长在剑与工具上——看光环、看锤、看火。打得越准，剑越好。</p>
+        <div class="tech-grid">
+          <div class="tech"><div class="tech-ic">锤</div><div><b>锤击</b><span>金色光环收拢到剑身时落锤</span><em><kbd>空格</kbd><kbd>点击</kbd></em></div></div>
+          <div class="tech"><div class="tech-ic">蓄</div><div><b>蓄力重锤</b><span>按住蓄力，白环满时松开</span><em><kbd>按住</kbd>→<kbd>松开</kbd></em></div></div>
+          <div class="tech"><div class="tech-ic">翻</div><div><b>翻刃</b><span>箭头光环收拢时按对应方向</span><em><kbd>←</kbd><kbd>→</kbd><kbd>滑动</kbd></em></div></div>
+          <div class="tech"><div class="tech-ic">淬</div><div><b>淬火</b><span>指针入金区时浸入，蓝环满时提起</span><em><kbd>按住</kbd>→<kbd>松开</kbd></em></div></div>
+          <div class="tech"><div class="tech-ic">磨</div><div><b>擦剑 · 研磨</b><span>磨石抵达端点时按它的方向</span><em><kbd>←</kbd><kbd>→</kbd><kbd>滑动</kbd></em></div></div>
+          <div class="tech"><div class="tech-ic">铭</div><div><b>铭刻</b><span>符文节点收拢时落刀，连成符文</span><em><kbd>空格</kbd><kbd>点击</kbd></em></div></div>
+        </div>
+        <div class="attr-legend">
+          <div><b>韧</b>鼓风 · 锤击 · 重锤 · 翻刃 → 剑身平直</div>
+          <div><b>硬</b>淬火 → 刃纹</div>
+          <div><b>锋</b>研磨 → 镜面光洁</div>
+          <div><b>灵</b>铭刻 → 符文辉光</div>
+        </div>
+      </div>
+
+      <div class="panel hidden small" id="setPanel">
+        <button class="panel-x" data-close>×</button>
+        <h2>设置 <small>SETTINGS</small></h2>
+        <label class="row"><span>音量</span><input type="range" id="vol" min="0" max="1" step="0.01" value="0.8" /><output id="volOut">80</output></label>
+        <label class="row"><span>判定延迟</span><input type="range" id="ofs" min="-150" max="150" step="5" value="0" /><output id="ofsOut">0 ms</output></label>
+        <p class="note">若总感觉“按早了”，把延迟调为正值；“按晚了”则调为负值。</p>
+      </div>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="pause" class="screen pause hidden">
+      <div class="pause-box">
+        <div class="pause-title">止 · 歇</div>
+        <button id="resumeBtn">继续</button>
+        <button id="restartBtn">重锻</button>
+        <button id="quitBtn">离开</button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="screen result hidden">
+      <div class="result-panel">
+        <div class="seal" id="seal"><span id="sealText">神兵</span></div>
+        <div class="sword-name" id="swordName"></div>
+        <div class="flavor" id="flavor"></div>
+        <div class="total"><small>TOTAL SCORE</small><b id="rScore">0</b><span id="rRecord" class="record hidden">新纪录</span></div>
+        <div class="attrs" id="attrs"></div>
+        <div class="stats" id="stats"></div>
+        <div class="result-btns">
+          <button id="againBtn" class="primary">再锻一炉</button>
+          <button id="menuBtn">返回</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
